@@ -85,7 +85,10 @@ def parse_release_codes(releases):
     return codes
 
 
-def fetch_published_codes(repository="Lecheeel/Portal"):
+def fetch_published_codes(repository=None):
+    # A fork publishes under its own repository. Reading the upstream release list would
+    # compare this build's signing certificate against upstream APKs and always fail.
+    repository = repository or os.environ.get("GITHUB_REPOSITORY") or "Lecheeel/Portal"
     api_headers = {"Accept": "application/vnd.github+json", "User-Agent": "Portal-release-policy"}
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if token:
