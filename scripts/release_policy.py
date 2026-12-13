@@ -25,7 +25,7 @@ def open_release_url(request):
         time.sleep(1 + attempt)
     raise RuntimeError("Release request retry exhausted")
 
-RELEASE_CERT_SHA256 = "fa4547514e795b2daca48bd05e9a5f9348e62531d791d746e0ffe93bb90247a3"
+RELEASE_CERT_SHA256 = "6d7a2e5041091c84eee80de82b867c6a506ecdd99eaf3e68119501954d4debea"
 VERSION_PATTERN = re.compile(r"\d+\.\d+\.\d+(?:-(?:beta|canary|rc)\.\d+)?\Z")
 ARTIFACTS = {
     "all": ["arm64-v8a", "x86_64"],

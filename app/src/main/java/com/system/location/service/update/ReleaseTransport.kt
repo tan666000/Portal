@@ -163,6 +163,6 @@ internal class ReleaseFeed(private val transport: ReleaseTransport) {
     companion object {
         const val MAX_PAGES = 3
         const val PAGE_SIZE = 30
-        const val CERTIFICATE = "fa4547514e795b2daca48bd05e9a5f9348e62531d791d746e0ffe93bb90247a3"
+        const val CERTIFICATE = "6d7a2e5041091c84eee80de82b867c6a506ecdd99eaf3e68119501954d4debea"
     }
 }

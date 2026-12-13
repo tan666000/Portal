@@ -21,7 +21,7 @@ from promote_release import main as promotion_main
 class ReleasePolicyTest(unittest.TestCase):
     def test_release_listing_uses_available_token_without_forwarding_it_to_assets(self):
         report = {"version": "2.3.7-beta.1", "versionCode": 1790000109,
-                  "certificateSha256": "fa4547514e795b2daca48bd05e9a5f9348e62531d791d746e0ffe93bb90247a3"}
+                  "certificateSha256": "6d7a2e5041091c84eee80de82b867c6a506ecdd99eaf3e68119501954d4debea"}
         download = "https://github.com/Lecheeel/Portal/releases/download/v2.3.7-beta.1/verification.json"
         releases = [{"tag_name": "v2.3.7-beta.1", "assets": [
             {"name": "verification.json", "browser_download_url": download}]}]
@@ -57,7 +57,7 @@ class ReleasePolicyTest(unittest.TestCase):
 
     def test_legacy_missing_metadata_is_explicit_but_present_bad_metadata_fails_closed(self):
         valid = json.dumps({"version": "1.8.0-beta.1", "versionCode": 1790000020,
-                            "certificateSha256": "fa4547514e795b2daca48bd05e9a5f9348e62531d791d746e0ffe93bb90247a3"})
+                            "certificateSha256": "6d7a2e5041091c84eee80de82b867c6a506ecdd99eaf3e68119501954d4debea"})
         releases = [
             {"tag_name": "v1.7.5", "assets": []},
             {"tag_name": "v1.8.0-beta.1", "assets": [{"name": "verification.json", "content": valid}]},
@@ -91,7 +91,7 @@ class ReleasePolicyTest(unittest.TestCase):
                 "version": "1.8.0-beta.1",
                 "versionCode": 1790000020,
                 "channel": "beta",
-                "certificateSha256": "fa4547514e795b2daca48bd05e9a5f9348e62531d791d746e0ffe93bb90247a3",
+                "certificateSha256": "6d7a2e5041091c84eee80de82b867c6a506ecdd99eaf3e68119501954d4debea",
                 "artifacts": artifacts,
             }
             (directory / "verification.json").write_text(json.dumps(report), encoding="utf-8")
